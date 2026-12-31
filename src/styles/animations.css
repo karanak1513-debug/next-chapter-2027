@@ -1,0 +1,131 @@
+@keyframes metallicSweep {
+  0% {
+    background-position: 180% 50%;
+  }
+  52% {
+    background-position: -60% 50%;
+  }
+  100% {
+    background-position: -60% 50%;
+  }
+}
+
+@keyframes subtleRayBreath {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translateX(-50%) scaleY(1) rotate(var(--ray-angle, 0deg));
+  }
+  50% {
+    opacity: 0.44;
+    transform: translateX(-50%) scaleY(1.06) rotate(var(--ray-angle, 0deg));
+  }
+}
+
+@keyframes scrollCueFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+@keyframes softGlowPulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes lightSweepBar {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.68;
+  }
+  80% {
+    opacity: 0.52;
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ringExpandFade {
+  0% {
+    transform: scale(0.18);
+    opacity: 0.92;
+  }
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes wishCardSheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.animate-ray-breath {
+  animation: subtleRayBreath 9s ease-in-out infinite;
+}
+
+.animate-scroll-cue {
+  animation: scrollCueFloat 2.8s ease-in-out infinite;
+}
+
+.animate-soft-glow {
+  animation: softGlowPulse 6.5s ease-in-out infinite;
+}
+
+.animate-light-sweep-bar {
+  animation: lightSweepBar 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-ring-expand {
+  animation: ringExpandFade 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-wish-sheen {
+  animation: wishCardSheen 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .text-champagne-sweep,
+  .animate-ray-breath,
+  .animate-scroll-cue,
+  .animate-soft-glow,
+  .animate-light-sweep-bar,
+  .animate-ring-expand,
+  .animate-wish-sheen {
+    animation: none !important;
+  }
+
+  .text-champagne-sweep {
+    background-position: 50% 50%;
+  }
+}
